@@ -358,7 +358,6 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
     <div class="sp-word" id="spWord"><span>MAVIX</span></div>
   </div>
   <div class="spinner"></div>
-  <button class="skip2" id="skipS">ข้าม</button>
 </section>
 
 <!-- 2) WELCOME -->
@@ -484,7 +483,7 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
     S.splash.classList.add('out');
     setTimeout(()=>S.splash.remove(),700);
   }
-  S.splash.addEventListener('click',endSplash);$('skipS').addEventListener('click',endSplash);
+  S.splash.addEventListener('click',endSplash);
   Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,700))]).then(startSplash);
 
   /* ---- auth ---- */
@@ -497,7 +496,7 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
   $('loginBtn').onclick=()=>{setMode('in');go(S.signup)};
   $('toLogin').onclick=()=>setMode(mode==='in'?'up':'in');
   $('backBtn').onclick=()=>go(S.welcome);
-  $('gBtn').onclick=async()=>{const F=await fbP,P=CP.FirebaseAuthentication;if(!F)return toast('เชื่อมต่อ Firebase ไม่ได้');if(!P)return toast('ปุ่ม Google ใช้ได้ในแอปที่ติดตั้ง (APK) เท่านั้น');
+  $('gBtn').onclick=async()=>{const F=await fbP,P=CP.FirebaseAuthentication;if(!F)return toast('เชื่อมต่อ Firebase ไม่ได้');if(!P)return toast('ยังไม่ได้ตั้งค่า Google (ต้องมีไฟล์ google-services.json)');
     try{const r=await P.signInWithGoogle(),c=await F.signInWithCredential(F.auth,F.GoogleAuthProvider.credential(r.credential.idToken));username=c.user.displayName||(c.user.email||'').split('@')[0];uid=c.user.uid;email=(c.user.email||'').toLowerCase();boot(false)}catch(e){toast('เข้าสู่ระบบด้วย Google ไม่สำเร็จ')}};
   function boot(isNew){go(S.loading);setTimeout(()=>isNew?go(S.ask):enterHome(),2000)}
   $('createBtn').onclick=async function(){
