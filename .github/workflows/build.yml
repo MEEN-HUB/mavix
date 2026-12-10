@@ -2,12 +2,12 @@ name: Build APK
 on:
   workflow_dispatch:
     inputs:
-      statusbar:
-        description: 'ปลั๊กอินสีแถบสถานะด้านบน (ทดลอง)'
+      bars:
+        description: 'สีแถบสถานะ/แถบปุ่มมือถือให้กลืนกับแอป'
         type: boolean
-        default: false
+        default: true
       google:
-        description: 'ปลั๊กอิน Google login (ทดลอง)'
+        description: 'Google login (ทดลอง)'
         type: boolean
         default: false
 jobs:
@@ -27,21 +27,29 @@ jobs:
       - name: Prepare web files
         run: mkdir -p www assets && cp index.html logo.svg www/ && cp icon.png assets/icon.png
       - run: npm install --legacy-peer-deps
-      - name: Status bar plugin (optional)
-        if: ${{ inputs.statusbar }}
-        run: npm install @capacitor/status-bar@6 --legacy-peer-deps
       - name: Google sign-in plugin (optional)
         if: ${{ inputs.google }}
         run: |
-          if [ -f google-services.json ] && grep -q 'com.mavix.app' google-services.json && grep -Eq '"client_type": *3' google-services.json; then
-            npm install @capacitor-firebase/authentication@6 --legacy-peer-deps
-            echo "GOOGLE=1" >> $GITHUB_ENV
+          WID=""
+          if [ -f web-client-id.txt ]; then WID=$(tr -d ' \r\n' < web-client-id.txt); fi
+          if [ -z "$WID" ] && [ -f google-services.json ]; then
+            WID=$(python3 -c "import json;d=json.load(open('google-services.json'));print(next((o['client_id'] for c in d['client'] for o in c.get('oauth_client',[]) if o.get('client_type')==3),''))")
+          fi
+          if [ -n "$WID" ]; then
+            npm install @codetrix-studio/capacitor-google-auth@3.4.0-rc.4 --legacy-peer-deps
+            sed -i "s#__WEBCLIENTID__#$WID#g" www/index.html capacitor.config.json
+            echo "Google enabled with client id: $WID"
           else
-            echo "SKIPPED: google-services.json missing, wrong package, or has no OAuth client"
+            echo "SKIPPED: no web client id (web-client-id.txt or google-services.json)"
           fi
       - run: npx cap add android
-      - name: Copy google-services.json
-        run: if [ "$GOOGLE" = "1" ]; then cp google-services.json android/app/google-services.json; fi
+      - name: Native bar colors
+        if: ${{ inputs.bars }}
+        run: |
+          F=$(find android/app/src/main/java -name MainActivity.java | head -1)
+          PKG=$(grep -m1 '^package' "$F")
+          printf '%s\n' "$PKG" 'import android.graphics.Color;' 'import android.os.Bundle;' 'import android.webkit.JavascriptInterface;' 'import androidx.core.view.WindowCompat;' 'import androidx.core.view.WindowInsetsControllerCompat;' 'import com.getcapacitor.BridgeActivity;' 'public class MainActivity extends BridgeActivity {' '  @Override' '  public void onCreate(Bundle savedInstanceState) {' '    super.onCreate(savedInstanceState);' '    getBridge().getWebView().addJavascriptInterface(new Object() {' '      @JavascriptInterface' '      public void bars(final String top, final String bot, final boolean darkTop, final boolean darkBot) {' '        runOnUiThread(new Runnable() { public void run() {' '          try {' '            getWindow().setStatusBarColor(Color.parseColor(top));' '            getWindow().setNavigationBarColor(Color.parseColor(bot));' '            WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());' '            c.setAppearanceLightStatusBars(!darkTop);' '            c.setAppearanceLightNavigationBars(!darkBot);' '          } catch (Exception e) {}' '        }});' '      }' '    }, "MxNative");' '  }' '}' > "$F"
+          cat "$F"
       - name: App icon
         run: npx @capacitor/assets@3.0.5 generate --android --iconBackgroundColor '#0b0620' --iconBackgroundColorDark '#0b0620' || echo "icon skipped"
       - name: Remove icon splash screen
@@ -54,7 +62,6 @@ jobs:
           else
             sed -i 's#@drawable/splash#@android:color/black#' $S
           fi
-          cat $S
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
