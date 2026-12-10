@@ -496,7 +496,7 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
   $('loginBtn').onclick=()=>{setMode('in');go(S.signup)};
   $('toLogin').onclick=()=>setMode(mode==='in'?'up':'in');
   $('backBtn').onclick=()=>go(S.welcome);
-  $('gBtn').onclick=async()=>{const F=await fbP,P=CP.FirebaseAuthentication;if(!F)return toast('เชื่อมต่อ Firebase ไม่ได้');if(!P)return toast('ยังไม่ได้ตั้งค่า Google (ต้องมีไฟล์ google-services.json)');
+  $('gBtn').onclick=async()=>{const F=await fbP,P=CP.FirebaseAuthentication;if(!F)return toast('เชื่อมต่อ Firebase ไม่ได้');if(!P)return toast('ปุ่ม Google ยังไม่เปิดใช้ในแอปเวอร์ชันนี้');
     try{const r=await P.signInWithGoogle(),c=await F.signInWithCredential(F.auth,F.GoogleAuthProvider.credential(r.credential.idToken));username=c.user.displayName||(c.user.email||'').split('@')[0];uid=c.user.uid;email=(c.user.email||'').toLowerCase();boot(false)}catch(e){toast('เข้าสู่ระบบด้วย Google ไม่สำเร็จ')}};
   function boot(isNew){go(S.loading);setTimeout(()=>isNew?go(S.ask):enterHome(),2000)}
   $('createBtn').onclick=async function(){
