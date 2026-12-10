@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "667260346368",
+    "firebase_url": "https://probs-12667-default-rtdb.firebaseio.com",
+    "project_id": "probs-12667",
+    "storage_bucket": "probs-12667.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:667260346368:android:6d9fcc4207574bf04af8e5",
+        "android_client_info": {
+          "package_name": "com.mavix.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "667260346368-lcb3p0hae59ccceudel03copr0ndhlr8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDy3fTD1dWfyegDDSbk67yTAF-S49X15SM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "667260346368-lcb3p0hae59ccceudel03copr0ndhlr8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

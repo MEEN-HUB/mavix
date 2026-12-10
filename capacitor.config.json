@@ -1,5 +1,11 @@
 {
   "appId": "com.mavix.app",
   "appName": "MAVIX",
-  "webDir": "www"
+  "webDir": "www",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com"]
+    }
+  }
 }
