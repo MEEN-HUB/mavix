@@ -2,8 +2,12 @@ name: Build APK
 on:
   workflow_dispatch:
     inputs:
-      plugins:
-        description: 'ปลั๊กอินเสริม (สีแถบมือถือ + Google login) - ปล่อยว่างไว้ก่อน'
+      statusbar:
+        description: 'ปลั๊กอินสีแถบสถานะด้านบน (ทดลอง)'
+        type: boolean
+        default: false
+      google:
+        description: 'ปลั๊กอิน Google login (ทดลอง)'
         type: boolean
         default: false
 jobs:
@@ -14,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -23,13 +27,17 @@ jobs:
       - name: Prepare web files
         run: mkdir -p www assets && cp index.html logo.svg www/ && cp icon.png assets/icon.png
       - run: npm install --legacy-peer-deps
-      - name: Extra plugins (optional)
-        if: ${{ inputs.plugins }}
+      - name: Status bar plugin (optional)
+        if: ${{ inputs.statusbar }}
+        run: npm install @capacitor/status-bar@6 --legacy-peer-deps
+      - name: Google sign-in plugin (optional)
+        if: ${{ inputs.google }}
         run: |
-          npm install @capacitor/status-bar@6 --legacy-peer-deps
-          if [ -f google-services.json ] && grep -q 'com.mavix.app' google-services.json; then
+          if [ -f google-services.json ] && grep -q 'com.mavix.app' google-services.json && grep -Eq '"client_type": *3' google-services.json; then
             npm install @capacitor-firebase/authentication@6 --legacy-peer-deps
             echo "GOOGLE=1" >> $GITHUB_ENV
+          else
+            echo "SKIPPED: google-services.json missing, wrong package, or has no OAuth client"
           fi
       - run: npx cap add android
       - name: Copy google-services.json
