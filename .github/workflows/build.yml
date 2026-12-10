@@ -12,12 +12,24 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: mkdir -p www && cp index.html logo.svg www/
-      - run: npm install
+      - name: Use fixed signing key
+        run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
+      - name: Prepare web files
+        run: mkdir -p www assets && cp index.html logo.svg www/ && cp icon.png assets/icon.png
+      - run: npm install --legacy-peer-deps
+      - name: Navigation bar plugin (optional)
+        run: npm install @capgo/capacitor-navigation-bar@6 --legacy-peer-deps || echo "skipped"
       - run: npx cap add android
+      - name: Google services file
+        run: if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; fi
+      - name: App icon
+        run: npx @capacitor/assets@3.0.5 generate --android --iconBackgroundColor '#0b0620' --iconBackgroundColorDark '#0b0620' || echo "icon skipped"
+      - name: Dark launch screen
+        run: sed -i 's#@drawable/splash#@android:color/black#' android/app/src/main/res/values/styles.xml || true
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: MAVIX-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          
