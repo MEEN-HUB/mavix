@@ -314,6 +314,19 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
 .cml{max-height:46vh;overflow-y:auto;margin-bottom:10px}.cm{display:flex;gap:10px;padding:8px 0;font-size:14.5px}.cm .av{width:34px;height:34px;font-size:14px;flex:none}
 .cin{display:flex;gap:8px}.cin input{flex:1;height:46px;border-radius:23px;border:0;background:var(--t-sf);padding:0 16px;color:var(--t-txt);outline:none;font-size:15px;user-select:text}.cin button{width:46px;height:46px;border-radius:50%;border:0;background:var(--t-ac);color:#fff;font-size:19px;display:grid;place-items:center}
 #meBio{color:var(--t-mut);font-size:14px;margin-top:6px;text-align:center}.modal .btn{margin-top:4px}
+
+.only-up{max-height:64px;transition:max-height .5s var(--ease),opacity .35s,margin-top .5s var(--ease),transform .5s var(--ease)}
+.sheetscreen.in .only-up{display:block!important;overflow:hidden;max-height:0;opacity:0;margin-top:0!important;transform:translateY(-10px);pointer-events:none}
+.only-in{max-height:0;opacity:0;overflow:hidden;align-self:flex-end;margin:0;padding:0 4px;transition:max-height .5s var(--ease),opacity .35s,margin-top .5s var(--ease)}
+.sheetscreen.in .only-in{max-height:40px;opacity:1;margin-top:4px;padding:6px 4px}
+#shT,#shD,#shB,#toLogin{transition:opacity .2s,transform .25s}.fo{opacity:0;transform:translateY(6px)}
+.hr2{display:flex;gap:8px}.hbtn{position:relative}.hbtn .bd{position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font:600 10px/17px inherit;font-style:normal;text-align:center}.hbtn .bd[hidden]{display:none}
+.ud{width:11px;height:11px;border-radius:50%;background:var(--t-ac);flex:none}.nrow.un{background:var(--t-acs);border-radius:14px;padding:10px}
+.dlg{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:24px;background:rgba(8,4,24,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.dlg.on{opacity:1;visibility:visible}
+.dbox{width:min(100%,330px);padding:26px 22px 18px;border-radius:30px;text-align:center;color:var(--t-txt);background:linear-gradient(135deg,var(--t-gl1),var(--t-gl2));backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--t-glb);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 30px 80px rgba(0,0,0,.45);transform:scale(.86) translateY(16px);transition:transform .5s cubic-bezier(.34,1.5,.64,1)}.dlg.on .dbox{transform:none}
+.dic{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:27px;background:var(--t-acs);color:var(--t-ac)}.dic.red{background:rgba(229,53,79,.14);color:#e5354f}
+.dbox h4{font-size:19px;font-weight:600}.dbox p{margin-top:6px;font-size:14px;color:var(--t-mut);line-height:1.6}.dbtn{display:flex;gap:10px;margin-top:20px}
+.dbtn button{flex:1;height:48px;border-radius:16px;border:0;font-size:15.5px;font-weight:500;background:var(--t-sf);color:var(--t-txt)}.dbtn #dOk{color:#fff;background:linear-gradient(135deg,var(--t-ac3),var(--t-ac))}.dbtn #dOk.red{background:linear-gradient(135deg,#f0506a,#e5354f)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -385,6 +398,7 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
     <div class="field"><svg class="ic"><use href="#i-lock"/></svg><input id="f-pass" type="password" autocomplete="current-password" placeholder="รหัสผ่าน"></div>
     <div class="field only-up"><svg class="ic"><use href="#i-lock"/></svg><input id="f-pass2" type="password" autocomplete="new-password" placeholder="ยืนยันรหัสผ่าน"></div>
     <div class="msg" id="msg"></div>
+    <button class="link only-in" id="fgBtn" type="button">ลืมรหัสผ่าน?</button>
     <button class="btn" id="createBtn"><span class="lbl" id="shB">สร้างบัญชี</span><span class="dots"></span></button>
     <div class="or"><i></i>หรือ<i></i></div>
     <button class="gbtn" id="gBtn"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.4-4.7 3.4-8z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.8 0-5.2-1.9-6-4.5H2.4v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M6 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.4a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.1 1.6l3.1-3.1A11 11 0 0 0 2.4 7.1L6 9.9c.8-2.600 3.200-4.500 6-4.500z"/></svg>ดำเนินการต่อด้วย Google</button>
@@ -423,13 +437,13 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
 
 <!-- 6) APP -->
 <section id="home" class="screen app" hidden>
-  <header class="hd"><button class="hbtn av-btn" id="hAv"></button><div class="ctitle" id="cTitle">MAVIX</div><button class="hbtn" id="hPlus" aria-label="สร้างโพสต์"><svg class="ic"><use href="#i-plus"/></svg></button></header>
+  <header class="hd"><button class="hbtn av-btn" id="hAv"></button><div class="ctitle" id="cTitle">MAVIX</div><div class="hr2"><button class="hbtn" id="hBell" aria-label="แจ้งเตือน"><svg class="ic"><use href="#i-bell"/></svg><i class="bd" id="bd" hidden></i></button><button class="hbtn" id="hPlus" aria-label="สร้างโพสต์"><svg class="ic"><use href="#i-plus"/></svg></button></div></header>
   <main class="pages">
-    <div class="pg on" id="p-home"><div class="stories" id="stories"></div><div id="feed"></div></div>
+    <div class="pg on" id="p-home"><div class="stories" id="stories"></div><div class="chips2" id="fm"><button class="on" data-f="all">ทั้งหมด</button><button data-f="fol">ที่ติดตาม</button></div><div id="feed"></div></div>
     <div class="pg" id="p-search"><label class="srch"><svg class="ic"><use href="#i-search"/></svg><input id="srQ" placeholder="ค้นหาบัญชีหรือโพสต์"></label><div id="srRes"></div></div>
     <div class="pg" id="p-chat"><div class="sec"><b>ห้องแชท</b><button class="fol" id="newRoom">+ สร้างห้อง</button></div><label class="srch"><svg class="ic"><use href="#i-search"/></svg><input id="chatQ" placeholder="ค้นหาห้อง"></label><div id="chatList"></div></div>
     <div class="pg" id="p-me"><div class="me"><div id="meAv"></div><b id="meName"></b><small id="meMail"></small><p id="meBio"></p><em id="meRole"></em></div>
-      <div class="stats"><div><b id="stP">0</b><small>โพสต์</small></div><div><b id="stS">0</b><small>สตอรี่</small></div><div><b id="stL">0</b><small>ถูกใจที่ได้รับ</small></div></div>
+      <div class="stats"><div><b id="stP">0</b><small>โพสต์</small></div><div><b id="stS">0</b><small>ผู้ติดตาม</small></div><div><b id="stL">0</b><small>กำลังติดตาม</small></div></div>
       <div class="menu"><button data-m="e"><svg class="ic"><use href="#i-edit"/></svg>แก้ไขโปรไฟล์</button><button data-m="t"><svg class="ic"><use href="#i-spark"/></svg>เปลี่ยนธีม</button><button data-m="p"><svg class="ic"><use href="#i-lock"/></svg>เปลี่ยนรหัสผ่าน</button><button data-m="o" class="red"><svg class="ic"><use href="#i-out"/></svg>ออกจากระบบ</button></div>
       <div class="sec"><b>โพสต์ของฉัน</b></div><div id="myPosts"></div></div>
   </main>
@@ -442,6 +456,7 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
   <div class="modal" id="sheetM"><i class="grab"></i><div id="shBody"></div></div>
   <div class="sv" id="sv"><div class="svb"><i id="svBar"></i></div><div class="svh" id="svN"></div><button class="svx" id="svX" aria-label="ปิด"><svg class="ic"><use href="#i-plus"/></svg></button><div class="svbg" id="svBg"></div><div class="svt" id="svTx"></div></div>
 </section>
+<div class="dlg" id="dlg"><div class="dbox"><div class="dic" id="dIc"></div><h4 id="dT"></h4><p id="dM"></p><div class="dbtn"><button id="dNo">ยกเลิก</button><button id="dOk">ยืนยัน</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -452,7 +467,7 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
   const CFG={apiKey:"AIzaSyC5ntfWx1Jwila8KcY_owV4wntmaYlwBUE",authDomain:"probs-12667.firebaseapp.com",projectId:"probs-12667",storageBucket:"probs-12667.firebasestorage.app",messagingSenderId:"667260346368",appId:"1:667260346368:web:7326b3d75d02cc3a4af8e5"};
   async function loadFB(){const V='https://www.gstatic.com/firebasejs/10.14.1/',[a,b,c]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);const ap=a.initializeApp(CFG);return {...b,...c,auth:b.getAuth(ap),db:c.getFirestore(ap)}}
   const fbP=loadFB().catch(e=>{console.warn(e);return null});
-  let unsubs=[],people=[];
+  let unsubs=[],people=[];const WCID='__WEBCLIENTID__';
 
   /* ---- screen switching (opacity/transform only) ---- */
   function reveal(sec){
@@ -483,7 +498,7 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
     S.splash.classList.add('out');
     setTimeout(()=>S.splash.remove(),700);
   }
-  S.splash.addEventListener('click',endSplash);
+  
   Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,700))]).then(startSplash);
 
   /* ---- auth ---- */
@@ -491,13 +506,16 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
   const ADMIN=['ameeroonj@gmail.com'];   // อีเมลผู้พัฒนา (ไม่เก็บรหัสผ่านในโค้ด)
   async function hash(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mavix:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(_){return btoa(unescape(encodeURIComponent(t)))}}
   let mode='up';
-  function setMode(m){mode=m;S.signup.classList.toggle('in',m==='in');$('shT').textContent=m==='in'?'ยินดีต้อนรับกลับมา':'สร้างบัญชี';$('shD').textContent=m==='in'?'เข้าสู่ระบบเพื่อไปต่อจากที่ค้างไว้':'กรอกข้อมูลเพื่อเริ่มต้นใช้งาน MAVIX';$('shB').textContent=m==='in'?'เข้าสู่ระบบ':'สร้างบัญชี';$('toLogin').innerHTML=m==='in'?'ยังไม่มีบัญชี? <b>สร้างบัญชี</b>':'มีบัญชีอยู่แล้ว? <b>เข้าสู่ระบบ</b>';$('msg').textContent='';$$('.field').forEach(f=>f.classList.remove('err'))}
+  function setMode(m){mode=m;S.signup.classList.toggle('in',m==='in');$('msg').textContent='';$$('.field').forEach(f=>f.classList.remove('err'));
+    const sw=[$('shT'),$('shD'),$('shB'),$('toLogin')];sw.forEach(e=>e.classList.add('fo'));
+    setTimeout(()=>{$('shT').textContent=m==='in'?'ยินดีต้อนรับกลับมา':'สร้างบัญชี';$('shD').textContent=m==='in'?'เข้าสู่ระบบเพื่อไปต่อจากที่ค้างไว้':'กรอกข้อมูลเพื่อเริ่มต้นใช้งาน MAVIX';$('shB').textContent=m==='in'?'เข้าสู่ระบบ':'สร้างบัญชี';$('toLogin').innerHTML=m==='in'?'ยังไม่มีบัญชี? <b>สร้างบัญชี</b>':'มีบัญชีอยู่แล้ว? <b>เข้าสู่ระบบ</b>';sw.forEach(e=>e.classList.remove('fo'))},190)}
+  $('fgBtn').onclick=async()=>{const m=$('f-mail').value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){$('f-mail').parentNode.classList.add('err');$('msg').textContent='กรอกอีเมลก่อน แล้วกดลืมรหัสผ่านอีกครั้ง';return}const F=await fbP;if(!F)return;F.sendPasswordResetEmail(F.auth,m).then(()=>toast('ส่งลิงก์รีเซ็ตรหัสผ่านไปที่อีเมลแล้ว')).catch(()=>toast('ส่งไม่สำเร็จ'))};
   $('startBtn').onclick=()=>{setMode('up');go(S.signup)};
   $('loginBtn').onclick=()=>{setMode('in');go(S.signup)};
   $('toLogin').onclick=()=>setMode(mode==='in'?'up':'in');
   $('backBtn').onclick=()=>go(S.welcome);
-  $('gBtn').onclick=async()=>{const F=await fbP,P=CP.FirebaseAuthentication;if(!F)return toast('เชื่อมต่อ Firebase ไม่ได้');if(!P)return toast('ปุ่ม Google ยังไม่เปิดใช้ในแอปเวอร์ชันนี้');
-    try{const r=await P.signInWithGoogle(),c=await F.signInWithCredential(F.auth,F.GoogleAuthProvider.credential(r.credential.idToken));username=c.user.displayName||(c.user.email||'').split('@')[0];uid=c.user.uid;email=(c.user.email||'').toLowerCase();boot(false)}catch(e){toast('เข้าสู่ระบบด้วย Google ไม่สำเร็จ')}};
+  $('gBtn').onclick=async()=>{const F=await fbP,P=CP.GoogleAuth;if(!F)return toast('เชื่อมต่อ Firebase ไม่ได้');if(!P||WCID.indexOf('__')===0)return toast('ปุ่ม Google ยังไม่เปิดใช้ในแอปเวอร์ชันนี้');
+    try{const r=await P.signIn(),c=await F.signInWithCredential(F.auth,F.GoogleAuthProvider.credential(r.authentication.idToken));username=c.user.displayName||(c.user.email||'').split('@')[0];uid=c.user.uid;email=(c.user.email||'').toLowerCase();boot(false)}catch(e){toast('เข้าสู่ระบบด้วย Google ไม่สำเร็จ')}};
   function boot(isNew){go(S.loading);setTimeout(()=>isNew?go(S.ask):enterHome(),2000)}
   $('createBtn').onclick=async function(){
     const u=$('f-user').value.trim(),m=$('f-mail').value.trim().toLowerCase(),p=$('f-pass').value,p2=$('f-pass2').value,msg=$('msg'),up=mode==='up';
@@ -542,63 +560,76 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
 
   /* ================= APP ================= */
   const ico=n=>'<svg class="ic"><use href="#i-'+n+'"/></svg>';
-  const col=['#7c3aed','#2563eb','#db2777','#0d9488','#ea580c','#4f46e5'];let PH={},BIO={};
+  const col=['#7c3aed','#2563eb','#db2777','#0d9488','#ea580c','#4f46e5'];let PH={},BIO={},UID={};
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const av=n=>{n=n||'?';const p=PH[n];return '<span class="av" style="'+(p?'background:#ddd url('+p+') center/cover':'background:'+col[[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%6])+'">'+(p?'':esc(n[0].toUpperCase()))+'</span>'};
   const ago=t=>{const m=(Date.now()-t)/6e4|0;return m<1?'เมื่อสักครู่':m<60?m+' นาทีที่แล้ว':m<1440?(m/60|0)+' ชั่วโมงที่แล้ว':(m/1440|0)+' วันที่แล้ว'};
   const isAdmin=()=>ADMIN.includes(email);
-  const app=S.home,GEN={id:'general',n:'ห้องพูดคุยทั่วไป',by:'ห้องหลักของทุกคน'};
-  let tab='home',booted=false,pend=null,posts=[],stories=[],rooms=[GEN],curRoom=null,unsubC=null,unsubT=null,typers={},typT=0,tk=0,sheetUn=null,svL=[],svI=0,theme='purple';
+  const app=S.home,GEN={col:'rooms',id:'general',n:'ห้องพูดคุยทั่วไป',by:'ห้องหลักของทุกคน'};
+  let tab='home',booted=false,pend=null,posts=[],stories=[],rooms=[GEN],dms=[],notifs=[],following=new Set(),nFol=0,feedMode='all',curC=null,curId=null,unsubC=null,unsubT=null,typers={},typT=0,tk=0,sheetUn=null,svL=[],svI=0,theme='purple';
   const TABS=['home','search','chat','me'],TT={home:'MAVIX',search:'ค้นหา',chat:'แชท',me:'โปรไฟล์'};
+  const CP=(window.Capacitor&&Capacitor.Plugins)||{};
   /* ---- themes & system bars ---- */
   const NEU={bg:'#ffffff',txt:'#1c1530',mut:'#7a7494',sf:'#f4f2fb',sf2:'#f7f5fd',ln:'#f0edf7',gl1:'rgba(255,255,255,.62)',gl2:'rgba(255,255,255,.34)',glb:'rgba(255,255,255,.75)'};
   const DK={bg:'#100c1d',txt:'#f3f0ff',mut:'#9d97b8',sf:'#1b1731',sf2:'#15112a',ln:'#272142',gl1:'rgba(44,36,78,.72)',gl2:'rgba(26,20,50,.5)',glb:'rgba(255,255,255,.14)'};
   const TH={purple:{n:'ม่วง',ac:'#5b21ff',ac2:'#4b1fd4',ac3:'#7a3dff',acs:'#f1edff'},dark:{n:'มืด',d:1,sw:'#100c1d',ac:'#8b5cf6',ac2:'#c4b5fd',ac3:'#a78bfa',acs:'#2a2050'},light:{n:'สว่าง',ac:'#3b82f6',ac2:'#2563eb',ac3:'#60a5fa',acs:'#e8f1ff'},ocean:{n:'ทะเล',ac:'#0891b2',ac2:'#0e7490',ac3:'#22d3ee',acs:'#e0f7fb'},rose:{n:'ชมพู',ac:'#e11d6a',ac2:'#be185d',ac3:'#f472b6',acs:'#ffe4ef'},green:{n:'เขียว',ac:'#16a34a',ac2:'#15803d',ac3:'#4ade80',acs:'#e3f8ea'},sunset:{n:'ส้ม',ac:'#ea580c',ac2:'#c2410c',ac3:'#fb923c',acs:'#ffeddc'}};
   function applyTheme(k){const t=TH[k]||TH.purple,v={...(t.d?DK:NEU),...t},r=document.documentElement.style;['bg','txt','mut','sf','sf2','ln','gl1','gl2','glb','ac','ac2','ac3','acs'].forEach(x=>r.setProperty('--t-'+x,v[x]));theme=TH[k]?k:'purple';LS('theme',theme);barsFor(current)}
-  const CP=(window.Capacitor&&Capacitor.Plugins)||{};
   const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
-  function bars(a,b){try{const s=CP.StatusBar,n=CP.NavigationBar;s&&s.setBackgroundColor({color:a});s&&s.setStyle({style:lum(a)>.5?'LIGHT':'DARK'});n&&n.setNavigationBarColor({color:b,darkButtons:lum(b)>.5})}catch(e){}}
+  function bars(a,b){try{window.MxNative&&MxNative.bars(a,b,lum(a)<=.5,lum(b)<=.5)}catch(e){}}
   const BARS={splash:['#050208','#050208'],welcome:['#140838','#4d1ee6'],loading:['#140838','#3a1abd'],ask:['#050208','#050208'],tour:['#050208','#050208']};
   function barsFor(sec){if(!sec)return;const bg=(getComputedStyle(document.documentElement).getPropertyValue('--t-bg')||'#ffffff').trim();if(sec.id==='home')bars(bg,bg);else if(sec.id==='signup')bars('#140838',bg);else if(BARS[sec.id])bars(BARS[sec.id][0],BARS[sec.id][1])}
   /* ---- helpers ---- */
   function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),2000)}
+  function askBox(o){return new Promise(r=>{$('dIc').className='dic'+(o.red?' red':'');$('dIc').innerHTML=ico(o.icon||'trash');$('dT').textContent=o.t;$('dM').textContent=o.m||'';$('dOk').textContent=o.ok||'ยืนยัน';$('dOk').className=o.red?'red':'';$('dlg').classList.add('on');const x=v=>{$('dlg').classList.remove('on');r(v)};$('dOk').onclick=()=>x(true);$('dNo').onclick=()=>x(false);$('dlg').onclick=e=>{if(e.target.id==='dlg')x(false)}})}
   function pick(cb,mx){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,(mx||900)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(f)};i.click()}
   function sheet(h,wire){sheetUn&&sheetUn();sheetUn=null;$('shBody').innerHTML=h;$('shBody').onclick=null;$('sheetM').classList.add('on');$('scrim').classList.add('on');wire&&wire()}
   function modal(o){$('modal').classList.toggle('on',o);$('scrim').classList.toggle('on',o);if(o)setTimeout(()=>$('postTx').focus(),350)}
   function closeAll(){$('modal').classList.remove('on');$('sheetM').classList.remove('on');$('scrim').classList.remove('on');sheetUn&&sheetUn();sheetUn=null;document.activeElement&&document.activeElement.blur()}
+  const nf=(to,type,text,id)=>{if(!to||to===uid)return;fbP.then(F=>{if(!F)return;const d={to,from:uid,name:username,type,text,read:false,createdAt:F.serverTimestamp()};(id?F.setDoc(F.doc(F.db,'notifs',id),d):F.addDoc(F.collection(F.db,'notifs'),d)).catch(()=>{})})};
   /* ---- render ---- */
   const mapPost=d=>{const x=d.data();return{id:d.id,uid:x.uid,n:x.official?'MAVIX Official':x.name,off:x.official,x:x.x,img:x.img,t:x.createdAt?x.createdAt.toMillis():Date.now(),l:x.likes||0,c:x.comments||0,k:(x.likedBy||[]).includes(uid)}};
-  function postHTML(p,i){const own=p.uid===uid||isAdmin();return '<article class="post"><div class="ph"><span class="rgx">'+av(p.n)+'</span><div><b>'+esc(p.n)+(p.off?'<i class="vf">'+ico('check')+'</i>':'')+'</b><small>'+ago(p.t)+'</small></div>'+(own?'<button class="pd" data-d="'+i+'" aria-label="ลบ">'+ico('trash')+'</button>':'')+'</div>'+(p.img?'<img class="pim" src="'+p.img+'">':'')+'<div class="pf"><button data-l="'+i+'" class="'+(p.k?'liked':'')+'">'+ico('heart')+'</button><button data-c="'+i+'">'+ico('chat')+'<span>'+(p.c||'')+'</span></button></div><div class="lk"><b>'+p.l+'</b> ถูกใจ</div><p><b>'+esc(p.n)+'</b> '+esc(p.x||'')+'</p></article>'}
+  function postHTML(p,i){const own=p.uid===uid||isAdmin();return '<article class="post"><div class="ph"><span class="rgx">'+av(p.n)+'</span><div'+(p.off?'':' data-u="'+esc(p.n)+'"')+'><b>'+esc(p.n)+(p.off?'<i class="vf">'+ico('check')+'</i>':'')+'</b><small>'+ago(p.t)+'</small></div>'+(own?'<button class="pd" data-d="'+i+'" aria-label="ลบ">'+ico('trash')+'</button>':'')+'</div>'+(p.img?'<img class="pim" src="'+p.img+'">':'')+'<div class="pf"><button data-l="'+i+'" class="'+(p.k?'liked':'')+'">'+ico('heart')+'</button><button data-c="'+i+'">'+ico('chat')+'<span>'+(p.c||'')+'</span></button></div><div class="lk"><b>'+p.l+'</b> ถูกใจ</div><p><b>'+esc(p.n)+'</b> '+esc(p.x||'')+'</p></article>'}
   const pidx=()=>posts.map((p,i)=>[p,i]);
-  function renderFeed(){$('feed').innerHTML=!posts.length?'<p class="empty">ยังไม่มีโพสต์ กดปุ่ม + เพื่อเป็นคนแรก</p>':pidx().sort((a,b)=>(b[0].off?1:0)-(a[0].off?1:0)).map(a=>postHTML(a[0],a[1])).join('')}
-  function renderMy(){const my=pidx().filter(a=>a[0].uid===uid);$('myPosts').innerHTML=my.map(a=>postHTML(a[0],a[1])).join('')||'<p class="empty">ยังไม่มีโพสต์</p>';$('stP').textContent=my.length;$('stS').textContent=stories.filter(s=>s.uid===uid).length;$('stL').textContent=my.reduce((a,x)=>a+x[0].l,0)}
+  function renderFeed(){const l=pidx().filter(a=>feedMode==='all'||a[0].uid===uid||following.has(a[0].uid)).sort((a,b)=>(b[0].off?1:0)-(a[0].off?1:0));$('feed').innerHTML=!l.length?'<p class="empty">'+(feedMode==='all'?'ยังไม่มีโพสต์ กดปุ่ม + เพื่อเป็นคนแรก':'ยังไม่มีโพสต์จากคนที่คุณติดตาม')+'</p>':l.map(a=>postHTML(a[0],a[1])).join('')}
+  function renderMy(){const my=pidx().filter(a=>a[0].uid===uid);$('myPosts').innerHTML=my.map(a=>postHTML(a[0],a[1])).join('')||'<p class="empty">ยังไม่มีโพสต์</p>';$('stP').textContent=my.length}
+  function paintStats(){$('stS').textContent=nFol;$('stL').textContent=following.size}
   function renderStories(){const mine=stories.filter(s=>s.uid===uid);
     $('stories').innerHTML='<div class="st me" data-s="add"><span class="rg">'+av(username)+'<i class="pl">'+ico('plus')+'</i></span><small>สตอรี่ของคุณ</small></div>'+(mine.length?'<div class="st" data-s="mine"><span class="rg">'+av(username)+'</span><small>ของคุณ</small></div>':'')+stories.filter(s=>s.uid!==uid).map((s,i)=>'<div class="st" data-s="'+i+'"><span class="rg">'+av(s.n)+'</span><small>'+esc(s.n)+'</small></div>').join('')}
-  function renderChats(q){q=(q||'').toLowerCase();$('chatList').innerHTML=rooms.map((r,i)=>r.n.toLowerCase().includes(q)?'<div class="row" data-i="'+i+'">'+av(r.n)+'<div class="mid"><b>'+esc(r.n)+'</b><small>'+esc(r.by)+'</small></div><span class="chev">'+ico('arrow')+'</span></div>':'').join('')}
+  const unread=d=>d.from&&d.from!==uid&&d.at>(LS('seen_'+d.id)||0);
+  function renderChats(q){q=(q||'').toLowerCase();const dm=dms.filter(d=>d.n.toLowerCase().includes(q)),rm=rooms.filter(r=>r.n.toLowerCase().includes(q));
+    $('chatList').innerHTML=(dm.length?'<div class="sec"><b>ข้อความส่วนตัว</b></div>'+dm.map(d=>'<div class="row" data-k="d'+dms.indexOf(d)+'">'+av(d.n)+'<div class="mid"><b>'+esc(d.n)+'</b><small>'+esc(d.last)+'</small></div>'+(unread(d)?'<i class="ud"></i>':'<span class="chev">'+ico('arrow')+'</span>')+'</div>').join(''):'')+'<div class="sec"><b>ห้องแชทกลุ่ม</b></div>'+rm.map(r=>'<div class="row" data-k="r'+rooms.indexOf(r)+'">'+av(r.n)+'<div class="mid"><b>'+esc(r.n)+'</b><small>'+esc(r.by)+'</small></div><span class="chev">'+ico('arrow')+'</span></div>').join('')}
   function renderSearch(q){q=q.trim().toLowerCase();const pp=[...new Set(['MAVIX Official',...people])].filter(n=>n.toLowerCase().includes(q)),ps=q?pidx().filter(a=>(a[0].x||'').toLowerCase().includes(q)):[];
     $('srRes').innerHTML=(pp.length?'<div class="sec"><b>บัญชี</b></div>'+pp.map(n=>'<div class="row" data-u="'+esc(n)+'">'+av(n)+'<div class="mid"><b>'+esc(n)+'</b><small>'+esc(BIO[n]||'สมาชิก MAVIX')+'</small></div></div>').join(''):'<div class="sec"><b>ไม่พบบัญชี</b></div>')+(ps.length?'<div class="sec"><b>โพสต์</b></div>'+ps.map(a=>postHTML(a[0],a[1])).join(''):'')}
   function paintMe(){$('hAv').innerHTML=av(username);$('meAv').innerHTML=av(username);$('meName').textContent=username;$('meMail').textContent=email;$('meBio').textContent=BIO[username]||'';$('meRole').textContent=isAdmin()?'ผู้พัฒนา · MAVIX Official':''}
+  function updateBell(){const c=notifs.filter(n=>!n.read).length;$('bd').hidden=!c;$('bd').textContent=c>9?'9+':c}
   function showStory(){const s=svL[svI],b=$('svBar');b.style.animation='none';if(!s){$('sv').classList.remove('on');return}
     $('svBg').style.background=s.img?'#000 url('+s.img+') center/contain no-repeat':s.bg;$('svTx').textContent=s.tx||'';$('svN').innerHTML=av(s.n)+'<b>'+esc(s.n)+'</b>';b.offsetWidth;b.style.animation='sv 5s linear forwards';$('sv').classList.add('on')}
   function setTab(t){const o=TABS.indexOf(tab),n=TABS.indexOf(t);app.style.setProperty('--dx',(n>=o?36:-36)+'px');tab=t;
     $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('ind').style.transform='translate3d('+n*100+'%,0,0)';
     $$('.pg').forEach(x=>x.classList.remove('on'));void $('p-'+t).offsetWidth;$('p-'+t).classList.add('on');$('cTitle').textContent=TT[t]}
-  /* ---- chat (real-time + typing) ---- */
+  /* ---- chat (rooms + private, real-time + typing) ---- */
   function showTyp(){const n=Object.values(typers).filter(x=>Date.now()-x.at<6000).map(x=>x.n);$('typ').innerHTML=n.length?av(n[0])+'<span>'+esc(n.slice(0,2).join(', '))+(n.length>2?' และอีก '+(n.length-2)+' คน':'')+' กำลังพิมพ์</span><i class="td"><b></b><b></b><b></b></i>':''}
-  function setTyping(on){fbP.then(F=>F&&curRoom&&F.setDoc(F.doc(F.db,'rooms',curRoom,'typing',uid),{name:username,at:on?Date.now():0}).catch(()=>{}))}
-  function openConv(i){const c=rooms[i];curRoom=c.id;$('cAv').innerHTML=av(c.n);$('cName').textContent=c.n;$('msgs').innerHTML='';$('msgs')._i=0;typers={};showTyp();$('conv').classList.add('on');
+  function setTyping(on){fbP.then(F=>F&&curId&&F.setDoc(F.doc(F.db,curC,curId,'typing',uid),{name:username,at:on?Date.now():0}).catch(()=>{}))}
+  function openConvC(c){curC=c.col;curId=c.id;$('cAv').innerHTML=av(c.n);$('cName').textContent=c.n;$('msgs').innerHTML='';$('msgs')._i=0;typers={};showTyp();$('conv').classList.add('on');
     fbP.then(F=>{if(!F)return;unsubC&&unsubC();unsubT&&unsubT();
-      unsubC=F.onSnapshot(F.query(F.collection(F.db,'rooms',c.id,'messages'),F.orderBy('createdAt','asc'),F.limit(200)),sn=>{const box=$('msgs'),near=box.scrollHeight-box.scrollTop-box.clientHeight<140;
+      unsubC=F.onSnapshot(F.query(F.collection(F.db,c.col,c.id,'messages'),F.orderBy('createdAt','asc'),F.limit(200)),sn=>{const box=$('msgs'),near=box.scrollHeight-box.scrollTop-box.clientHeight<140;
         box.innerHTML=sn.docs.map(d=>{const m=d.data(),me=m.uid===uid,t=m.createdAt?new Date(m.createdAt.toMillis()):new Date();return '<div class="mw '+(me?'out':'in')+'">'+(me?'':av(m.name))+'<div class="m '+(me?'out':'in')+'">'+(me?'':'<small class="mn">'+esc(m.name)+'</small>')+esc(m.text)+'<time>'+t.toTimeString().slice(0,5)+'</time></div></div>'}).join('')||'<p class="empty">ยังไม่มีข้อความ เริ่มคุยเลย</p>';
-        if(near||!box._i){box.scrollTop=1e5;box._i=1}},e=>console.warn(e.code));
-      unsubT=F.onSnapshot(F.collection(F.db,'rooms',c.id,'typing'),sn=>{typers={};sn.docs.forEach(d=>{const x=d.data();if(d.id!==uid)typers[d.id]={n:x.name,at:x.at||0}});showTyp()},()=>{})})}
-  function closeConv(){setTyping(false);$('conv').classList.remove('on');curRoom=null;unsubC&&unsubC();unsubT&&unsubT();unsubC=unsubT=null}
-  function send(){const v=$('mIn').value.trim();if(!v||!curRoom)return;$('mIn').value='';clearTimeout(tk);setTyping(false);typT=0;fbP.then(F=>F&&F.addDoc(F.collection(F.db,'rooms',curRoom,'messages'),{uid,name:username,text:v,createdAt:F.serverTimestamp()}).catch(()=>toast('ส่งไม่สำเร็จ')))}
+        if(c.col==='chats')LS('seen_'+c.id,Date.now());if(near||!box._i){box.scrollTop=1e5;box._i=1}},e=>console.warn(e.code));
+      unsubT=F.onSnapshot(F.collection(F.db,c.col,c.id,'typing'),sn=>{typers={};sn.docs.forEach(d=>{const x=d.data();if(d.id!==uid)typers[d.id]={n:x.name,at:x.at||0}});showTyp()},()=>{})})}
+  function closeConv(){setTyping(false);$('conv').classList.remove('on');curId=null;unsubC&&unsubC();unsubT&&unsubT();unsubC=unsubT=null;renderChats($('chatQ').value)}
+  function send(){const v=$('mIn').value.trim();if(!v||!curId)return;$('mIn').value='';clearTimeout(tk);setTyping(false);typT=0;const C=curC,I=curId;
+    fbP.then(F=>{if(!F)return;F.addDoc(F.collection(F.db,C,I,'messages'),{uid,name:username,text:v,createdAt:F.serverTimestamp()}).catch(()=>toast('ส่งไม่สำเร็จ'));if(C==='chats')F.setDoc(F.doc(F.db,'chats',I),{lastText:v.slice(0,60),lastAt:Date.now(),lastFrom:uid},{merge:true}).catch(()=>{})})}
   function newRoom(){sheet('<h3>สร้างห้องแชท</h3><input class="sin" id="rn" maxlength="30" placeholder="ชื่อห้อง"><button class="btn" id="rnGo"><span class="lbl">สร้างห้อง</span></button>',()=>{$('rnGo').onclick=async()=>{const n=$('rn').value.trim();if(n.length<2)return toast('ตั้งชื่อห้องอย่างน้อย 2 ตัวอักษร');const F=await fbP;try{await F.addDoc(F.collection(F.db,'rooms'),{name:n,by:username,uid,createdAt:F.serverTimestamp()});closeAll();toast('สร้างห้องแล้ว')}catch(e){toast('สร้างห้องไม่สำเร็จ ตรวจกฎฐานข้อมูล')}}})}
-  /* ---- sheets: comments / profile / theme ---- */
+  async function openDM(ou,on){const F=await fbP;if(!F)return;const id=[uid,ou].sort().join('_');
+    try{await F.setDoc(F.doc(F.db,'chats',id),{members:[uid,ou],names:{[uid]:username,[ou]:on}},{merge:true})}catch(e){return toast('เปิดแชทไม่สำเร็จ ตรวจกฎฐานข้อมูล')}
+    closeAll();setTab('chat');openConvC({col:'chats',id,n:on})}
+  async function toggleFollow(tu,n){const F=await fbP;if(!F||!tu||tu===uid)return;const ref=F.doc(F.db,'follows',uid+'_'+tu);
+    if(following.has(tu)){if(!await askBox({t:'เลิกติดตาม '+n+'?',m:'โพสต์ของเขาจะไม่ขึ้นในแท็บ "ที่ติดตาม" อีก',ok:'เลิกติดตาม',icon:'users',red:1}))return;await F.deleteDoc(ref).catch(()=>toast('ไม่สำเร็จ'))}
+    else{await F.setDoc(ref,{a:uid,b:tu,createdAt:F.serverTimestamp()}).catch(()=>toast('ไม่สำเร็จ'));nf(tu,'follow','เริ่มติดตามคุณ','follow_'+uid+'_'+tu)}}
+  /* ---- sheets ---- */
   function openComments(i){const p=posts[i];sheet('<h3>ความคิดเห็น</h3><div class="cml" id="cml"></div><div class="cin"><input id="cmi" placeholder="เขียนความคิดเห็น..."><button id="cms" aria-label="ส่ง">'+ico('send')+'</button></div>',()=>{
     fbP.then(F=>{if(!F)return;sheetUn=F.onSnapshot(F.query(F.collection(F.db,'posts',p.id,'comments'),F.orderBy('createdAt','asc'),F.limit(100)),sn=>{$('cml').innerHTML=sn.docs.map(d=>{const x=d.data();return '<div class="cm">'+av(x.name)+'<div><b>'+esc(x.name)+'</b> '+esc(x.text)+'</div></div>'}).join('')||'<p class="empty">ยังไม่มีความคิดเห็น</p>'},()=>{})});
-    const go=async()=>{const v=$('cmi').value.trim();if(!v)return;$('cmi').value='';const F=await fbP;F.addDoc(F.collection(F.db,'posts',p.id,'comments'),{uid,name:username,text:v,createdAt:F.serverTimestamp()}).then(()=>F.updateDoc(F.doc(F.db,'posts',p.id),{comments:F.increment(1)})).catch(()=>toast('ส่งไม่สำเร็จ'))};
+    const go=async()=>{const v=$('cmi').value.trim();if(!v)return;$('cmi').value='';const F=await fbP;F.addDoc(F.collection(F.db,'posts',p.id,'comments'),{uid,name:username,text:v,createdAt:F.serverTimestamp()}).then(()=>{F.updateDoc(F.doc(F.db,'posts',p.id),{comments:F.increment(1)}).catch(()=>{});nf(p.uid,'comment','แสดงความคิดเห็น: '+v.slice(0,40))}).catch(()=>toast('ส่งไม่สำเร็จ'))};
     $('cms').onclick=go;$('cmi').onkeydown=e=>{if(e.key==='Enter')go()}})}
   function editProfile(){let ph=PH[username]||null;sheet('<h3>แก้ไขโปรไฟล์</h3><div class="ep"><div id="epA">'+av(username)+'</div><button class="qa" id="epP">เปลี่ยนรูป</button><button class="qa" id="epX">ลบรูป</button></div><input class="sin" id="epN" maxlength="24" value="'+esc(username)+'" placeholder="ชื่อบัญชี"><textarea class="sin" id="epB" rows="3" maxlength="120" placeholder="แนะนำตัวสั้นๆ">'+esc(BIO[username]||'')+'</textarea><button class="btn" id="epS"><span class="lbl">บันทึก</span><span class="dots"></span></button>',()=>{
     $('epP').onclick=()=>pick(d=>{ph=d;$('epA').innerHTML='<span class="av" style="background:url('+d+') center/cover"></span>'},256);
@@ -606,34 +637,40 @@ button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .
     $('epS').onclick=async()=>{const n=$('epN').value.trim();if(n.length<3)return toast('ชื่อต้องมีอย่างน้อย 3 ตัวอักษร');const F=await fbP;if(!F)return toast('เชื่อมต่อ Firebase ไม่ได้');const b=$('epS');b.classList.add('loading');
       try{await F.updateProfile(F.auth.currentUser,{displayName:n});await F.setDoc(F.doc(F.db,'users',uid),{name:n,bio:$('epB').value.trim(),photo:ph||null},{merge:true});username=n;closeAll();paintMe();toast('บันทึกแล้ว')}catch(e){b.classList.remove('loading');toast('บันทึกไม่สำเร็จ')}}})}
   function themeSheet(){sheet('<h3>เลือกธีม</h3><div class="thg">'+Object.keys(TH).map(k=>'<button class="sw2'+(k===theme?' on':'')+'" data-th="'+k+'"><i style="background:'+(TH[k].sw||TH[k].ac)+'"></i>'+TH[k].n+'</button>').join('')+'</div>',()=>{$('shBody').onclick=e=>{const b=e.target.closest('[data-th]');if(b){applyTheme(b.dataset.th);$$('.sw2').forEach(x=>x.classList.toggle('on',x===b))}}})}
-  function showUser(n){sheet('<div class="ep big">'+av(n)+'</div><h3 style="text-align:center">'+esc(n)+'</h3><p class="empty">'+esc(BIO[n]||'สมาชิก MAVIX')+'</p>')}
+  function showUser(n){const ou=UID[n],me=n===username,ok=ou&&!me;sheet('<div class="ep big">'+av(n)+'</div><h3 style="text-align:center">'+esc(n)+'</h3><p class="empty" style="padding:4px 10px 14px">'+esc(BIO[n]||'สมาชิก MAVIX')+'</p>'+(ok?'<div class="mrow"><button class="btn" id="uFol" style="flex:1"><span class="lbl">'+(following.has(ou)?'กำลังติดตาม':'ติดตาม')+'</span></button><button class="btn" id="uDm" style="flex:1;background:var(--t-sf);color:var(--t-txt);box-shadow:none"><span class="lbl">ส่งข้อความ</span></button></div>':''),()=>{if(!ok)return;$('uFol').onclick=async()=>{await toggleFollow(ou,n);closeAll()};$('uDm').onclick=()=>openDM(ou,n)})}
+  function showNotifs(){const un=notifs.filter(n=>!n.read);sheet('<h3>การแจ้งเตือน</h3><div class="cml">'+(notifs.length?notifs.map(n=>'<div class="cm nrow'+(n.read?'':' un')+'">'+av(n.name)+'<div><b>'+esc(n.name)+'</b> '+esc(n.text)+'<br><small style="color:var(--t-mut)">'+ago(n.t)+'</small></div></div>').join(''):'<p class="empty">ยังไม่มีการแจ้งเตือน</p>')+'</div>',()=>{fbP.then(F=>F&&un.forEach(n=>F.updateDoc(F.doc(F.db,'notifs',n.id),{read:true}).catch(()=>{})))})}
   async function menu(m){if(m==='e')return editProfile();if(m==='t')return themeSheet();
     if(m==='p'){const F=await fbP;if(!F||!email)return;F.sendPasswordResetEmail(F.auth,email).then(()=>toast('ส่งลิงก์เปลี่ยนรหัสผ่านไปที่อีเมลแล้ว')).catch(()=>toast('ส่งไม่สำเร็จ'));return}
-    if(m==='o'){unsubs.forEach(f=>f());unsubs=[];closeConv();fbP.then(F=>F&&F.signOut(F.auth));go(S.welcome)}}
+    if(m==='o'){if(!await askBox({t:'ออกจากระบบ?',m:'คุณต้องเข้าสู่ระบบใหม่เมื่อกลับมาใช้งาน',ok:'ออกจากระบบ',icon:'out',red:1}))return;unsubs.forEach(f=>f());unsubs=[];closeConv();fbP.then(F=>F&&F.signOut(F.auth));go(S.welcome)}}
   /* ---- init / bind ---- */
-  function initApp(){paintMe();$('annL').hidden=!isAdmin();posts=[];stories=[];rooms=[GEN];renderStories();renderFeed();renderChats();renderSearch('');renderMy();
+  function initApp(){paintMe();$('annL').hidden=!isAdmin();posts=[];stories=[];rooms=[GEN];dms=[];notifs=[];following=new Set();nFol=0;feedMode='all';renderStories();renderFeed();renderChats();renderSearch('');renderMy();paintStats();updateBell();
     if(!booted){booted=true;bindApp()}
     setTab('home');unsubs.forEach(f=>f());unsubs=[];
     fbP.then(F=>{if(!F)return toast('เชื่อมต่อ Firebase ไม่ได้');const C=n=>F.collection(F.db,n),sub=(q,fn)=>unsubs.push(F.onSnapshot(q,fn,e=>console.warn(e.code)));
       F.setDoc(F.doc(F.db,'users',uid),{name:username},{merge:true}).catch(()=>{});
       sub(F.query(C('posts'),F.orderBy('createdAt','desc'),F.limit(30)),sn=>{posts=sn.docs.map(mapPost);renderFeed();renderMy();renderSearch($('srQ').value)});
-      sub(F.query(C('stories'),F.orderBy('createdAt','desc'),F.limit(30)),sn=>{const cut=Date.now()-864e5;stories=sn.docs.map(d=>{const x=d.data();return{n:x.name,uid:x.uid,img:x.img,t:x.createdAt?x.createdAt.toMillis():Date.now()}}).filter(z=>z.t>cut);renderStories();renderMy()});
-      sub(F.query(C('users'),F.limit(200)),sn=>{PH={};BIO={};people=[];sn.docs.forEach(d=>{const x=d.data();people.push(x.name);if(x.photo)PH[x.name]=x.photo;if(x.bio)BIO[x.name]=x.bio});paintMe();renderStories();renderFeed();renderMy();renderChats($('chatQ').value);renderSearch($('srQ').value)});
-      sub(F.query(C('rooms'),F.orderBy('createdAt','desc'),F.limit(50)),sn=>{rooms=[GEN,...sn.docs.map(d=>({id:d.id,n:d.data().name,by:'สร้างโดย '+d.data().by}))];renderChats($('chatQ').value)});
+      sub(F.query(C('stories'),F.orderBy('createdAt','desc'),F.limit(30)),sn=>{const cut=Date.now()-864e5;stories=sn.docs.map(d=>{const x=d.data();return{n:x.name,uid:x.uid,img:x.img,t:x.createdAt?x.createdAt.toMillis():Date.now()}}).filter(z=>z.t>cut);renderStories()});
+      sub(F.query(C('users'),F.limit(200)),sn=>{PH={};BIO={};UID={};people=[];sn.docs.forEach(d=>{const x=d.data();people.push(x.name);UID[x.name]=d.id;if(x.photo)PH[x.name]=x.photo;if(x.bio)BIO[x.name]=x.bio});paintMe();renderStories();renderFeed();renderMy();renderChats($('chatQ').value);renderSearch($('srQ').value)});
+      sub(F.query(C('rooms'),F.orderBy('createdAt','desc'),F.limit(50)),sn=>{rooms=[GEN,...sn.docs.map(d=>({col:'rooms',id:d.id,n:d.data().name,by:'สร้างโดย '+d.data().by}))];renderChats($('chatQ').value)});
+      sub(F.query(C('chats'),F.where('members','array-contains',uid)),sn=>{dms=sn.docs.map(d=>{const x=d.data(),o=(x.members||[]).find(m=>m!==uid);return{col:'chats',id:d.id,n:(x.names||{})[o]||'ผู้ใช้',last:x.lastText||'เริ่มแชทเลย',at:x.lastAt||0,from:x.lastFrom}}).sort((a,b)=>b.at-a.at);renderChats($('chatQ').value)});
+      sub(F.query(C('follows'),F.where('a','==',uid)),sn=>{following=new Set(sn.docs.map(d=>d.data().b));paintStats();renderFeed()});
+      sub(F.query(C('follows'),F.where('b','==',uid)),sn=>{nFol=sn.size;paintStats()});
+      sub(F.query(C('notifs'),F.where('to','==',uid),F.limit(60)),sn=>{notifs=sn.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name,text:x.text,read:x.read,t:x.createdAt?x.createdAt.toMillis():Date.now()}}).sort((a,b)=>b.t-a.t);updateBell()});
     })}
   function bindApp(){
     $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t!==tab)setTab(b.dataset.t)};
-    $('hAv').onclick=()=>setTab('me');$('hPlus').onclick=()=>modal(true);$('scrim').onclick=closeAll;
+    $('hAv').onclick=()=>setTab('me');$('hPlus').onclick=()=>modal(true);$('hBell').onclick=showNotifs;$('scrim').onclick=closeAll;
+    $('fm').onclick=e=>{const b=e.target.closest('button');if(!b)return;feedMode=b.dataset.f;$$('#fm button').forEach(x=>x.classList.toggle('on',x===b));renderFeed()};
     $('imgBtn').onclick=()=>pick(d=>{pend=d;$('prev').src=d;$('prev').hidden=false});
     $('postBtn').onclick=async()=>{const v=$('postTx').value.trim();if(!v&&!pend)return;const a=isAdmin()&&$('ann').checked,F=await fbP;if(!F)return toast('เชื่อมต่อ Firebase ไม่ได้');
       if(a&&!F.auth.currentUser.emailVerified)return toast('ต้องยืนยันอีเมลก่อนจึงจะประกาศได้');
       try{await F.addDoc(F.collection(F.db,'posts'),{uid,name:username,x:v,img:pend||null,official:a,likes:0,likedBy:[],comments:0,createdAt:F.serverTimestamp()});pend=null;$('prev').hidden=true;$('postTx').value='';$('ann').checked=false;closeAll();setTab('home');toast('โพสต์แล้ว')}catch(e){toast('โพสต์ไม่สำเร็จ ตรวจกฎฐานข้อมูล')}};
     app.addEventListener('click',e=>{const T=e.target;let x;
-      if(x=T.closest('[data-l]')){const p=posts[x.dataset.l];fbP.then(F=>F&&F.updateDoc(F.doc(F.db,'posts',p.id),p.k?{likedBy:F.arrayRemove(uid),likes:F.increment(-1)}:{likedBy:F.arrayUnion(uid),likes:F.increment(1)}).catch(()=>{}));p.k=!p.k;p.l+=p.k?1:-1;x.classList.toggle('liked',p.k);x.closest('.post').querySelector('.lk b').textContent=p.l;return}
+      if(x=T.closest('[data-l]')){const p=posts[x.dataset.l];fbP.then(F=>F&&F.updateDoc(F.doc(F.db,'posts',p.id),p.k?{likedBy:F.arrayRemove(uid),likes:F.increment(-1)}:{likedBy:F.arrayUnion(uid),likes:F.increment(1)}).catch(()=>{}));if(!p.k)nf(p.uid,'like','ถูกใจโพสต์ของคุณ','like_'+p.id+'_'+uid);p.k=!p.k;p.l+=p.k?1:-1;x.classList.toggle('liked',p.k);x.closest('.post').querySelector('.lk b').textContent=p.l;return}
       if(x=T.closest('[data-c]'))return openComments(+x.dataset.c);
-      if(x=T.closest('[data-d]')){const p=posts[x.dataset.d];if(confirm('ลบโพสต์นี้?'))fbP.then(F=>F&&F.deleteDoc(F.doc(F.db,'posts',p.id)).catch(()=>toast('ลบไม่สำเร็จ')));return}
+      if(x=T.closest('[data-d]')){const p=posts[x.dataset.d];askBox({t:'ลบโพสต์นี้?',m:'เมื่อลบแล้วจะกู้คืนไม่ได้',ok:'ลบโพสต์',red:1}).then(ok=>{if(ok)fbP.then(F=>F&&F.deleteDoc(F.doc(F.db,'posts',p.id)).catch(()=>toast('ลบไม่สำเร็จ')))});return}
       if(x=T.closest('[data-u]'))return showUser(x.dataset.u);
-      if(x=T.closest('#chatList .row'))return openConv(+x.dataset.i);
+      if(x=T.closest('#chatList .row')){const k=x.dataset.k;return openConvC(k[0]==='d'?dms[+k.slice(1)]:rooms[+k.slice(1)])}
       if(x=T.closest('[data-m]'))return menu(x.dataset.m);
       if(x=T.closest('[data-s]')){const k=x.dataset.s,mine=stories.filter(z=>z.uid===uid);
         if(k==='add')pick(d=>fbP.then(F=>F&&F.addDoc(F.collection(F.db,'stories'),{uid,name:username,img:d,createdAt:F.serverTimestamp()}).then(()=>toast('เพิ่มสตอรี่แล้ว')).catch(()=>toast('เพิ่มสตอรี่ไม่สำเร็จ'))));

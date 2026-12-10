@@ -3,9 +3,10 @@
   "appName": "MAVIX",
   "webDir": "www",
   "plugins": {
-    "FirebaseAuthentication": {
-      "skipNativeAuth": true,
-      "providers": ["google.com"]
+    "GoogleAuth": {
+      "scopes": ["profile", "email"],
+      "serverClientId": "__WEBCLIENTID__",
+      "forceCodeForRefreshToken": true
     }
   }
 }
